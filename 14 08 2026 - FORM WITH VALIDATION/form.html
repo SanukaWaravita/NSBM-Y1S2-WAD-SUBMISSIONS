@@ -1,26 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="formStyles.css">
     <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
-  </head>
-  <body>
-    <div id="PrimaryContainer" class="container m-5 ">
+    <style>
+        #PrimaryContainer {
+            border: 2px solid red;
+        }
+
+        #PrimaryRow {
+            border: 2px solid blue;
+        }
+
+        #usernameRow {
+            margin-left: 30px;
+            margin-top: 30px;
+        }
+
+        #FormContainer {
+            border: 3px solid purple;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="PrimaryContainer" class="container m-5">
         <div id="PrimaryRow" class="row m-5">
-            <div class="col-12">
-                <div class="row m-5">dsfsfslfdm</div>
-                <div class="row m-5">dsfsfslfdm</div>
-                <div class="row m-5">dsfsfslfdm</div>
-                <div class="row m-5">dsfsfslfdm</div>
+            <div class="col-2"></div>
+            <div class="col-8">
+                <div>
+                    <div id="FormContainer" class="container">
+                        <div class="row">
+                            <div class="col-2"></div>
+                            <div class="col-8">
+                                <form name="form" action="" method="">
+                                    <div class="row m-5">
+                                        <label for="username" class="">Username:</label>
+                                        <input type="text" name="username">
+                                    </div>
+                                    <div class="row m-5">
+                                        <label for="password" class="">Password:</label>
+                                        <input type="password" name="password">
+                                    </div>
+                                    <div class="row m-5">
+                                        <label for="age" class="">Age:</label>
+                                        <input type="number" name="age">
+                                    </div>
+                                    <div class="row m-5">
+                                        <label for="gender" class="">Gender:</label>
+                                        <div class="row">
+                                            <div class="col-2"></div>
+                                            <div class="col-4">
+                                                <input type="radio" name="male" id="male" value="male" required>
+                                                <label for="male" class="">Male</label>
+                                            </div>
+                                            <div class="col-4">
+                                                <input type="radio" name="female" id="female" value="female" required>
+                                                <label for="male" class="">Female</label>
+                                            </div>
+                                            <div class="col=2"></div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-5">
+                                        <label for="education" class="">Educational Qualifications</label>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="">
+                                                    <input class="" type="checkbox" id="highschool" name="education[]"
+                                                        value="highschool">
+                                                    <label class="" for="highschool">
+                                                        High School
+                                                    </label>
+                                                </div>
+                                                <div class="">
+                                                    <input class="" type="checkbox" id="bachelors" name="education[]"
+                                                        value="bachelors">
+                                                    <label class="" for="bachelors">
+                                                        Bachelor's Degree
+                                                    </label>
+                                                </div>
+                                                <div class="">
+                                                    <input class="" type="checkbox" id="masters" name="education[]"
+                                                        value="masters">
+                                                    <label class="" for="masters">
+                                                        Master's Degree
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="">
+                                                    <input class="" type="checkbox" id="phd" name="education[]"
+                                                        value="phd">
+                                                    <label class="" for="phd">
+                                                        PhD/ Doctorate
+                                                    </label>
+                                                </div>
+                                                <div class="">
+                                                    <input class="" type="checkbox" id="diploma" name="education[]"
+                                                        value="diploma">
+                                                    <label class="" for="diploma">
+                                                        Diploma/ Certificate
+                                                    </label>
+                                                </div>
+                                                <div class="">
+                                                    <input class="" type="checkbox" id="Other" name="education[]"
+                                                        value="Other">
+                                                    <label class="" for="Other">
+                                                        Other
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-5">Country</div>
+                                </form>
+                            </div>
+                            <div class="col-2"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
+            <div class="col-2"></div>
         </div>
     </div>
-    
+
 
     <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="index.js"></script>
-  </body>
+</body>
+
 </html>
