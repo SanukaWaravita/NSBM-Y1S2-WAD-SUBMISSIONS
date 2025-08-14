@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form - Bootstrap 5</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        .form-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+            transform: translateY(-1px);
+        }
+        .form-check-input:checked {
+            background-color: #667eea;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex justify-content-center align-items-center min-vh-100 py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10 col-sm-12">
+                    <div class="form-container">
+                        <!-- Header -->
+                        <div class="form-header p-4 text-center">
+                            <h2 class="mb-0">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Registration Form
+                            </h2>
+                            <p class="mb-0 mt-2 opacity-75">Please fill in all required fields</p>
+                        </div>
+
+                        <!-- Form Body -->
+                        <div class="p-5">
+                            <form id="registrationForm" novalidate>
+                                <!-- Username Field -->
+                                <div class="mb-4">
+                                    <label for="username" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-2 text-primary"></i>Username *
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="username" name="username" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid username.
+                                    </div>
+                                </div>
+
+                                <!-- Password Field -->
+                                <div class="mb-4">
+                                    <label for="password" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2 text-primary"></i>Password *
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control form-control-lg" id="password" name="password" minlength="8" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">Password must be at least 8 characters long.</div>
+                                    <div class="invalid-feedback">
+                                        Password must be at least 8 characters long.
+                                    </div>
+                                </div>
+
+                                <!-- Age Field -->
+                                <div class="mb-4">
+                                    <label for="age" class="form-label fw-semibold">
+                                        <i class="fas fa-calendar me-2 text-primary"></i>Age *
+                                    </label>
+                                    <input type="number" class="form-control form-control-lg" id="age" name="age" min="16" required>
+                                    <div class="form-text">Age must be greater than 15.</div>
+                                    <div class="invalid-feedback">
+                                        Please enter a valid age (must be greater than 15).
+                                    </div>
+                                </div>
+
+                                <!-- Gender Field -->
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-venus-mars me-2 text-primary"></i>Gender *
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+                                                <label class="form-check-label" for="male">
+                                                    <i class="fas fa-mars me-1"></i>Male
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="gender" id="female" value="female" required>
+                                                <label class="form-check-label" for="female">
+                                                    <i class="fas fa-venus me-1"></i>Female
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="gender" id="other" value="other" required>
+                                                <label class="form-check-label" for="other">
+                                                    <i class="fas fa-genderless me-1"></i>Other
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="invalid-feedback">
+                                        Please select a gender.
+                                    </div>
+                                </div>
+
+                                <!-- Educational Qualifications -->
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-graduation-cap me-2 text-primary"></i>Educational Qualifications
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="highschool" name="education[]" value="highschool">
+                                                <label class="form-check-label" for="highschool">
+                                                    High School
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="bachelor" name="education[]" value="bachelor">
+                                                <label class="form-check-label" for="bachelor">
+                                                    Bachelor's Degree
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="master" name="education[]" value="master">
+                                                <label class="form-check-label" for="master">
+                                                    Master's Degree
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="phd" name="education[]" value="phd">
+                                                <label class="form-check-label" for="phd">
+                                                    PhD/Doctorate
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="diploma" name="education[]" value="diploma">
+                                                <label class="form-check-label" for="diploma">
+                                                    Diploma/Certificate
+                                                </label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="professional" name="education[]" value="professional">
+                                                <label class="form-check-label" for="professional">
+                                                    Professional Certification
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Country Field -->
+                                <div class="mb-4">
+                                    <label for="country" class="form-label fw-semibold">
+                                        <i class="fas fa-globe me-2 text-primary"></i>Country *
+                                    </label>
+                                    <select class="form-select form-select-lg" id="country" name="country" required>
+                                        <option value="">Choose your country...</option>
+                                        <option value="US">United States</option>
+                                        <option value="GB">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="DE">Germany</option>
+                                        <option value="FR">France</option>
+                                        <option value="IT">Italy</option>
+                                        <option value="ES">Spain</option>
+                                        <option value="JP">Japan</option>
+                                        <option value="CN">China</option>
+                                        <option value="IN">India</option>
+                                        <option value="BR">Brazil</option>
+                                        <option value="MX">Mexico</option>
+                                        <option value="RU">Russia</option>
+                                        <option value="ZA">South Africa</option>
+                                        <option value="EG">Egypt</option>
+                                        <option value="NG">Nigeria</option>
+                                        <option value="KE">Kenya</option>
+                                        <option value="SG">Singapore</option>
+                                        <option value="MY">Malaysia</option>
+                                        <option value="TH">Thailand</option>
+                                        <option value="PH">Philippines</option>
+                                        <option value="ID">Indonesia</option>
+                                        <option value="VN">Vietnam</option>
+                                        <option value="KR">South Korea</option>
+                                        <option value="LK">Sri Lanka</option>
+                                        <option value="BD">Bangladesh</option>
+                                        <option value="PK">Pakistan</option>
+                                        <option value="NP">Nepal</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select your country.
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="fas fa-paper-plane me-2"></i>
+                                        Register Now
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const password = document.getElementById('password');
+            const icon = this.querySelector('i');
+            
+            if (password.type === 'password') {
+                password.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                password.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        });
+
+        // Form validation
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            // Custom age validation
+            const age = document.getElementById('age');
+            if (age.value && parseInt(age.value) <= 15) {
+                age.setCustomValidity('Age must be greater than 15');
+            } else {
+                age.setCustomValidity('');
+            }
+
+            // Custom password validation
+            const password = document.getElementById('password');
+            if (password.value.length < 8) {
+                password.setCustomValidity('Password must be at least 8 characters long');
+            } else {
+                password.setCustomValidity('');
+            }
+
+            // Check form validity
+            if (this.checkValidity()) {
+                // Form is valid - collect data
+                const formData = new FormData(this);
+                const data = {};
+                
+                // Get regular form data
+                for (let [key, value] of formData.entries()) {
+                    if (key === 'education[]') {
+                        if (!data.education) data.education = [];
+                        data.education.push(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+
+                // Show success message
+                alert('Registration successful!\n\n' + JSON.stringify(data, null, 2));
+                
+                // Reset form
+                this.reset();
+                this.classList.remove('was-validated');
+            }
+
+            this.classList.add('was-validated');
+        });
+
+        // Real-time age validation
+        document.getElementById('age').addEventListener('input', function() {
+            if (this.value && parseInt(this.value) <= 15) {
+                this.setCustomValidity('Age must be greater than 15');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+
+        // Real-time password validation
+        document.getElementById('password').addEventListener('input', function() {
+            if (this.value.length < 8) {
+                this.setCustomValidity('Password must be at least 8 characters long');
+            } else {
+                this.setCustomValidity('');
+            }
+        });
+    </script>
+</body>
+</html>

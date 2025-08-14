@@ -1,0 +1,22 @@
+#PrimaryContainer{
+    background-color: pink;
+    border: 2px solid red;
+    border-radius: 10px;
+    margin-top: 25px;
+    margin-left: 25px;
+    margin-right: 25px;
+    padding: 25px;
+}
+
+#SecondaryContainer{
+    background-color: red;
+    border: 2px solid red;
+}
+
+#PrimaryColumn{
+    background-color: pink;
+    border: 2px solid red;
+    border-radius: 10px;
+
+    padding: 25px;
+}
