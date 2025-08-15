@@ -11,38 +11,134 @@
     <style>
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 45%, #667eea 66%, #764ba2 95%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
         }
         .form-container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            width:100%;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color:#fff;
+        }
+        .form-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
         }
         .form-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: rgba(255, 255, 255, 0.12);
             color: white;
-            border-radius: 15px 15px 0 0;
+            border-radius: 20px 20px 0 0;
+            padding: 2rem;
+            text-align: center;
         }
+        .form-header h2{
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+        .form-header p {
+            font-weight: 400;
+            opacity: 0.85;
+        }
+        .form-container input.form-control,
+        .form-container select.form-select {
+            background: rgba(255, 255, 255, 0.12);
+            color:#fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .form-container input.form-control::placeholder{
+            color:rgba(255, 255, 255, 0.7);
+        }
+        .form-container input.form-control:focus, .form-container select.form-select:focus {
+            border-color: #fff;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.18);
+            color:#fff;
+        }
+        .form-container select.form-select option {
+            color: #000; 
+            background: rgba(187, 79, 230, 0.4);
+        }
+
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(115deg, #3248aa 20%, #6c3f98 45%, #405de0 90%);
             border: none;
+            border-radius: 25px;
+            color:#fff;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
         .btn-primary:hover {
-            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
-            transform: translateY(-1px);
+            background: linear-gradient(135deg, #6c3f98 20%, #3248aa 45%, #764ba2 90%);
+            transform: translateY(-2px) scale(1.05);
+
         }
         .form-check-input:checked {
-            background-color: #667eea;
-            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 45%, #667eea 66%, #764ba2 95%);
+            border-color: #fff;
+        }
+        .form-check-label{
+            color: #fff;
+        }
+        .form-text{
+            color: rgba(255, 255, 255, 0.75);
+        }
+        .invalid-feedback {
+            color: #ffb3b3;
+        }
+        #togglePassword {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            transition: all 0.3s ease;
+            border-radius: 0 15px 15px 0;
+        }
+
+        #togglePassword:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        #togglePassword i {
+            color: #fff;
+        }
+
+        .form-label i {
+            color: rgba(255, 255, 255, 0.9);
+            transition: color 0.3s ease;
+        }
+
+        .form-label i:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 576px) {
+            .form-container {
+                padding: 20px;
+            }
+            .form-header h2 {
+                font-size: 1.5rem;
+            }
+            .btn-primary{
+                width: 100%;
+                padding: 0.7rem 0;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="d-flex justify-content-center align-items-center min-vh-100 py-5">
+    <div class="d-flex justify-content-center align-items-center min-vh-100 w-100 py-5">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-lg-8 col-md-10 col-sm-12">
+                <div class="col-lg-8 col-md-8 col-sm-12">
                     <div class="form-container">
                         <!-- Header -->
                         <div class="form-header p-4 text-center">
