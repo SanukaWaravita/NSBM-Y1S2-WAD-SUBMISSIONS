@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Form</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Validation_Styles.css">
+
+</head>
+
+<body>
+
+    <div class="d-flex justify-content-center align-items-center min-vh-100 w-100 py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-8 col-sm-12">
+                    <div class="form-container">
+
+                        <div class="form-header p-4 text-center">
+                            <h2 class="mb-0">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Registration Form
+                            </h2>
+                            <p class="mb-0 mt-2 opacity-75">Please fill in all required fields</p>
+                        </div>
+
+                        <div class="p-5">
+                            <form id="registrationForm" novalidate>
+
+                                <div class="mb-4">
+                                    <label for="username" class="form-label fw-semibold">
+                                        <i class="fas fa-user me-2 text-primary"></i>
+                                        Username
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="username" name="username" placeholder="Enter your username" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="email" class="form-label fw-semibold">
+                                        <i class="fas fa-envelope me-2 text-primary"></i>
+                                        Email Address
+                                    </label>
+                                    <input type="email" class="form-control form-control-lg" id="email" name="email" placeholder="Enter your email address" autocomplete="off" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="password" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2 text-primary"></i>
+                                        Password
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Enter your password" minlength="8" autocomplete="off" required>
+                                        <button type="button" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="confirmPassword" class="form-label fw-semibold">
+                                        <i class="fas fa-lock me-2 text-primary"></i>
+                                        Confirm Password
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="off" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="age" class="form-label fw-semibold">
+                                        <i class="fas fa-calendar me-2 text-primary"></i>
+                                        Age
+                                    </label>
+                                    <input type="number" class="form-control form-control-lg" id="age" name="age" placeholder="Enter your age" min="16" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-venus-mars me-2 text-primary"></i>
+                                        Gender
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+                                                <label class="form-check-label" for="male">
+                                                    <i class="fas fa-mars me-1"></i>
+                                                    Male
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="gender" id="female" value="female" required>
+                                                <label class="form-check-label" for="female">
+                                                    <i class="fas fa-venus me-1"></i>
+                                                    Female
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="gender" id="other" value="other" required>
+                                                <label class="form-check-label" for="other">
+                                                    <i class="fas fa-genderless me-1"></i>
+                                                    Other
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="fas fa-graduation-cap me-2 text-primary"></i>
+                                        Education Qualifications
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="highschool" name="education[]" value="highschool">
+                                                <label class="form-check-label" for="highschool">High School</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="bachelor" name="education[]" value="bachelor">
+                                                <label class="form-check-label" for="bachelor">Bachelor's Degree</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="master" name="education[]" value="master">
+                                                <label class="form-check-label" for="master">Master's Degree</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="phd" name="education[]" value="phd">
+                                                <label class="form-check-label" for="phd">PhD/Doctorate</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="diploma" name="education[]" value="diploma">
+                                                <label class="form-check-label" for="diploma">Diploma/Certificate</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input" type="checkbox" id="professional" name="education[]" value="professional">
+                                                <label class="form-check-label" for="professional">Professional Certification</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="country" class="form-label fw-semibold">
+                                        <i class="fas fa-globe me-2 text-primary"></i>
+                                        Country
+                                    </label>
+                                    <select class="form-select form-select-lg" id="country" name="country" required>
+                                        <option value="">Choose your country...</option>
+                                        <option value="US">United States</option>
+                                        <option value="GB">United Kingdom</option>
+                                        <option value="CA">Canada</option>
+                                        <option value="AU">Australia</option>
+                                        <option value="LK">Sri Lanka</option>
+                                        <option value="IN">India</option>
+                                        <option value="PK">Pakistan</option>
+                                        <option value="NP">Nepal</option>
+                                        <option value="BD">Bangladesh</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        <i class="fas fa-paper-plane me-2"></i>
+                                        Register Now
+                                    </button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT PART -->
+
+    <script>
+    const form = document.getElementById('registrationForm');
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const age = document.getElementById('age');
+    const country = document.getElementById('country');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+
+    togglePasswordBtn.addEventListener('click', () => {
+        if(password.type === 'password') {
+            password.type = 'text';
+            togglePasswordBtn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+        } else {
+            password.type = 'password';
+            togglePasswordBtn.innerHTML = '<i class="fas fa-eye"></i>';
+        }
+    });
+
+    function updateCountryColor(){
+        if(country.value === ""){
+            country.style.color = "#ccc";
+        } else {
+            country.style.color = "#000";
+        }
+    }
+    updateCountryColor();
+    country.addEventListener('change', updateCountryColor);
+
+    // Form validation
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        let valid = true;
+
+        // Username
+        if(!form.username.value.trim()){
+            form.username.placeholder = "Username is required!";
+            form.username.classList.add('is-invalid');
+            valid = false;
+        } else {
+            form.username.classList.remove('is-invalid');
+        }
+
+        // Email
+        if(!form.email.value.trim()){
+            form.email.placeholder = "Email is required!";
+            form.email.classList.add('is-invalid');
+            valid = false;
+        } else {
+            form.email.classList.remove('is-invalid');
+        }
+
+        // Password
+        if(password.value.length < 8){
+            password.placeholder = "Password must be at least 8 characters!";
+            password.value = "";
+            password.classList.add('is-invalid');
+            valid = false;
+        } else {
+            password.classList.remove('is-invalid');
+        }
+
+        // Confirm Password
+        if(confirmPassword.value !== password.value || confirmPassword.value === ""){
+            confirmPassword.placeholder = "Passwords do not match!";
+            confirmPassword.value = "";
+            confirmPassword.classList.add('is-invalid');
+            valid = false;
+        } else {
+            confirmPassword.classList.remove('is-invalid');
+        }
+
+        // Age
+        if(!age.value || parseInt(age.value) < 16){
+            age.value = "";
+            age.placeholder = "Age must be at least 16!";
+            age.classList.add('is-invalid');
+            valid = false;
+        } else {
+            age.classList.remove('is-invalid');
+        }
+
+        // Gender
+        const genders = form.querySelectorAll('input[name="gender"]');
+        let genderSelected = false;
+        genders.forEach(g => { if(g.checked) genderSelected = true; });
+        if(!genderSelected){
+            genders[0].closest('.row').querySelectorAll('label').forEach(l => l.style.color = "#ff4d6d");
+            valid = false;
+        } else {
+            genders[0].closest('.row').querySelectorAll('label').forEach(l => l.style.color = "#fff");
+        }
+
+        // Country
+        if(country.value === ""){
+            country.classList.add('is-invalid');
+            valid = false;
+        } else {
+            country.classList.remove('is-invalid');
+        }
+
+        if(valid){
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            for(let [key, value] of formData.entries()){
+                if(key === 'education[]'){
+                    if(!data.education) data.education = [];
+                    data.education.push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+
+            alert("Registration Successful!\n\n" + JSON.stringify(data, null, 2));
+            form.reset();
+            updateCountryColor();
+        }
+    });
+
+    // Remove red placeholders when typing
+    const inputs = form.querySelectorAll('input, select');
+    inputs.forEach(input => {
+        input.addEventListener('input', () => {
+            input.classList.remove('is-invalid');
+        });
+    });
+</script>
+
+    
+</body>
+</html>
