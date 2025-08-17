@@ -252,7 +252,7 @@
 
         // Confirm Password
         if(confirmPassword.value !== password.value || confirmPassword.value === ""){
-            confirmPassword.placeholder = "Passwords do not match!";
+            confirmPassword.placeholder = "Passwords does not match!";
             confirmPassword.value = "";
             confirmPassword.classList.add('is-invalid');
             valid = false;
@@ -308,7 +308,6 @@
         }
     });
 
-    // Remove red placeholders when typing
     const inputs = form.querySelectorAll('input, select');
     inputs.forEach(input => {
         input.addEventListener('input', () => {

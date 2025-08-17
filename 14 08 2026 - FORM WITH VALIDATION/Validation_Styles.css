@@ -146,6 +146,18 @@ input.is-invalid::placeholder{
     font-weight: bold;
 }
 
+select.is-invalid{
+    border: 1px solid #ff4d6d;
+    box-shadow: 0 0 6px rgba(255, 77, 109, 0.6);
+    color: #982036;
+}
+
+select.is-invalid option:first-child{
+    color: #982036;
+    font-style: italic;
+    font-weight: bold;
+}
+
 @media (max-width: 480px){
     .form-container{
         padding: 25px;
